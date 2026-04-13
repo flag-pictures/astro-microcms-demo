@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="プレビュー | Astro + microCMS Demo">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <a href="/" class="text-blue-600 hover:underline text-sm">
+      &larr; 一覧に戻る
+    </a>
+
+    <!-- 読み込み中の表示 -->
+    <div id="loading" class="mt-6 text-gray-500">読み込み中...</div>
+
+    <!-- エラー表示 -->
+    <div id="error" class="mt-6 text-red-600 hidden"></div>
+
+    <!-- プレビューコンテンツ -->
+    <article id="preview" class="mt-6 hidden">
+      <h1 id="preview-title" class="text-3xl font-bold mb-4"></h1>
+      <div class="flex items-center gap-3 mb-6 text-sm text-gray-500">
+        <span id="preview-category" class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded hidden"></span>
+        <time id="preview-date"></time>
+        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded text-xs">プレビュー</span>
+      </div>
+      <img id="preview-eyecatch" class="rounded-lg mb-8 w-full hidden" alt="" />
+      <div id="preview-content" class="prose max-w-none"></div>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  // URLパラメータから contentId と draftKey を取得
+  const params = new URLSearchParams(window.location.search);
+  const contentId = params.get('contentId');
+  const draftKey = params.get('draftKey');
+
+  const loading = document.getElementById('loading')!;
+  const error = document.getElementById('error')!;
+  const preview = document.getElementById('preview')!;
+
+  if (!contentId || !draftKey) {
+    loading.classList.add('hidden');
+    error.textContent = 'contentId または draftKey が指定されていません。microCMS管理画面の「プレビュー」ボタンからアクセスしてください。';
+    error.classList.remove('hidden');
+  } else {
+    // microCMS APIから下書きデータを取得
+    const domain = import.meta.env.PUBLIC_MICROCMS_SERVICE_DOMAIN;
+    const apiKey = import.meta.env.PUBLIC_MICROCMS_API_KEY;
+
+    fetch(`https://${domain}.microcms.io/api/v1/blogs/${contentId}?draftKey=${draftKey}`, {
+      headers: { 'X-MICROCMS-API-KEY': apiKey },
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`API Error: ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        // タイトル
+        document.getElementById('preview-title')!.textContent = data.title;
+
+        // カテゴリ
+        if (data.category) {
+          const cat = document.getElementById('preview-category')!;
+          cat.textContent = data.category.name;
+          cat.classList.remove('hidden');
+        }
+
+        // 日付
+        document.getElementById('preview-date')!.textContent =
+          new Date(data.publishedAt ?? data.createdAt).toLocaleDateString('ja-JP');
+
+        // アイキャッチ画像
+        if (data.eyecatch) {
+          const img = document.getElementById('preview-eyecatch') as HTMLImageElement;
+          img.src = data.eyecatch.url;
+          img.classList.remove('hidden');
+        }
+
+        // 本文
+        document.getElementById('preview-content')!.innerHTML = data.content;
+
+        // 表示切り替え
+        loading.classList.add('hidden');
+        preview.classList.remove('hidden');
+      })
+      .catch((err) => {
+        loading.classList.add('hidden');
+        error.textContent = `プレビューの読み込みに失敗しました: ${err.message}`;
+        error.classList.remove('hidden');
+      });
+  }
+</script>

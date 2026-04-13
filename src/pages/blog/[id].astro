@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogs, getBlogDetail } from '../../lib/microcms';
+
+// SSG: ビルド時に全記事のパスを生成（Next.jsのgenerateStaticParams相当）
+export async function getStaticPaths() {
+  const { contents } = await getBlogs();
+  return contents.map((blog) => ({
+    params: { id: blog.id },
+    props: { blog },
+  }));
+}
+
+const { blog } = Astro.props;
+---
+
+<Layout title={`${blog.title} | Astro + microCMS Demo`}>
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <a href="/" class="text-blue-600 hover:underline text-sm">
+      &larr; 一覧に戻る
+    </a>
+    <article class="mt-6">
+      <h1 class="text-3xl font-bold mb-4">{blog.title}</h1>
+      <div class="flex items-center gap-3 mb-6 text-sm text-gray-500">
+        {blog.category && (
+          <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded">
+            {blog.category.name}
+          </span>
+        )}
+        <time>{new Date(blog.publishedAt!).toLocaleDateString('ja-JP')}</time>
+      </div>
+      {blog.eyecatch && (
+        <img
+          src={blog.eyecatch.url}
+          alt=""
+          class="rounded-lg mb-8 w-full"
+        />
+      )}
+      <div class="prose max-w-none" set:html={blog.content} />
+    </article>
+  </div>
+</Layout>
