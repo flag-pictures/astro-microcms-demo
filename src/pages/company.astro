@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="会社紹介 | Astro + microCMS Demo">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-8">会社紹介</h1>
+
+    <div class="prose max-w-none">
+      <p class="text-lg text-gray-600 mb-8">
+        このページはmicroCMSを使わない静的ページのデモです。会社情報のように更新頻度が低いコンテンツは、HTMLに直接記述して管理できます。
+      </p>
+
+      <h2>会社概要</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th class="text-left">会社名</th>
+            <td>株式会社サンプル</td>
+          </tr>
+          <tr>
+            <th class="text-left">設立</th>
+            <td>2020年4月1日</td>
+          </tr>
+          <tr>
+            <th class="text-left">所在地</th>
+            <td>東京都港区サンプル1-2-3</td>
+          </tr>
+          <tr>
+            <th class="text-left">代表者</th>
+            <td>山田 太郎</td>
+          </tr>
+          <tr>
+            <th class="text-left">事業内容</th>
+            <td>デジタル広告事業、メディア事業</td>
+          </tr>
+          <tr>
+            <th class="text-left">資本金</th>
+            <td>1億円</td>
+          </tr>
+          <tr>
+            <th class="text-left">従業員数</th>
+            <td>50名（2026年4月現在）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>ミッション</h2>
+      <blockquote>
+        テクノロジーとクリエイティビティで、人と情報の新しい出会いをつくる。
+      </blockquote>
+
+      <h2>アクセス</h2>
+      <div class="not-prose my-6">
+        <div class="border rounded-lg p-6 bg-gray-50">
+          <p class="font-semibold mb-2">株式会社サンプル 本社</p>
+          <p class="text-sm text-gray-600">〒107-0000 東京都港区サンプル1-2-3 サンプルビル 5F</p>
+          <p class="text-sm text-gray-600 mt-1">東京メトロ サンプル駅 徒歩5分</p>
+        </div>
+      </div>
+
+      <h2>沿革</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>年月</th>
+            <th>出来事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2020年4月</td>
+            <td>会社設立</td>
+          </tr>
+          <tr>
+            <td>2021年6月</td>
+            <td>サービスサイト公開</td>
+          </tr>
+          <tr>
+            <td>2023年1月</td>
+            <td>従業員30名突破</td>
+          </tr>
+          <tr>
+            <td>2026年7月</td>
+            <td>サイトリニューアル（予定）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Layout>

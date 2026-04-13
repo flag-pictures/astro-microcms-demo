@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="サービス紹介 | Astro + microCMS Demo">
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-8">サービス紹介</h1>
+
+    <div class="prose max-w-none">
+      <p class="text-lg text-gray-600 mb-8">
+        このページはmicroCMSを使わない静的ページのデモです。HTMLを直接記述しており、ビルド時にそのまま静的HTMLとして出力されます。
+      </p>
+
+      <h2>サービスの特長</h2>
+      <div class="grid md:grid-cols-3 gap-6 not-prose my-8">
+        <div class="border rounded-lg p-6">
+          <div class="text-3xl mb-3">&#9889;</div>
+          <h3 class="font-bold text-lg mb-2">高速表示</h3>
+          <p class="text-sm text-gray-600">SSGにより事前生成された静的HTMLをCDNから配信。LCP 2.5秒未満を構造的に達成します。</p>
+        </div>
+        <div class="border rounded-lg p-6">
+          <div class="text-3xl mb-3">&#128274;</div>
+          <h3 class="font-bold text-lg mb-2">セキュア</h3>
+          <p class="text-sm text-gray-600">サーバーレス構成により攻撃対象面を最小化。APIキーはビルド時のみ使用され、ユーザーに露出しません。</p>
+        </div>
+        <div class="border rounded-lg p-6">
+          <div class="text-3xl mb-3">&#128221;</div>
+          <h3 class="font-bold text-lg mb-2">かんたん運用</h3>
+          <p class="text-sm text-gray-600">microCMSの管理画面から記事を公開するだけ。Webhookで自動ビルド・デプロイされます。</p>
+        </div>
+      </div>
+
+      <h2>技術スタック</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>レイヤー</th>
+            <th>技術</th>
+            <th>役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>フロントエンド</td>
+            <td>Astro</td>
+            <td>SSGによる静的HTML生成</td>
+          </tr>
+          <tr>
+            <td>CMS</td>
+            <td>microCMS</td>
+            <td>コンテンツ管理・API配信</td>
+          </tr>
+          <tr>
+            <td>ホスティング</td>
+            <td>Vercel</td>
+            <td>CDN配信・自動デプロイ</td>
+          </tr>
+          <tr>
+            <td>スタイリング</td>
+            <td>Tailwind CSS</td>
+            <td>ユーティリティベースCSS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>料金イメージ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>サービス</th>
+            <th>プラン</th>
+            <th>月額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>microCMS</td>
+            <td>Business</td>
+            <td>55,000円</td>
+          </tr>
+          <tr>
+            <td>Vercel</td>
+            <td>Pro</td>
+            <td>約6,500円</td>
+          </tr>
+          <tr>
+            <td><strong>合計</strong></td>
+            <td></td>
+            <td><strong>約61,500円〜</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Layout>

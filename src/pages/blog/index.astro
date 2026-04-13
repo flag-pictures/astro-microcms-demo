@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogs } from '../../lib/microcms';
+
+const { contents: blogs } = await getBlogs();
+---
+
+<Layout title="お知らせ一覧 | Astro + microCMS Demo">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-8">お知らせ一覧</h1>
+    <ul class="grid gap-6">
+      {blogs.map((blog) => (
+        <li>
+          <a
+            href={`/blog/${blog.id}`}
+            class="flex gap-4 p-4 border rounded-lg hover:bg-gray-50 transition"
+          >
+            {blog.eyecatch && (
+              <img
+                src={blog.eyecatch.url}
+                alt=""
+                width={200}
+                height={120}
+                class="rounded object-cover w-[200px] h-[120px]"
+              />
+            )}
+            <div>
+              <h2 class="text-xl font-semibold">{blog.title}</h2>
+              {blog.category && (
+                <span class="inline-block mt-2 px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">
+                  {blog.category.name}
+                </span>
+              )}
+              <p class="text-sm text-gray-500 mt-2">
+                {new Date(blog.publishedAt!).toLocaleDateString('ja-JP')}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
